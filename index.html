@@ -1,0 +1,994 @@
+﻿<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>رمضان ٹائم ٹیبل میکر 2026</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root {
+      --primary-bg: #0f172a;
+      --secondary-bg: #1e293b;
+      --accent-gold: #fbbf24;
+      --accent-green: #10b981;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --card-border: rgba(255, 255, 255, 0.1);
+
+      /* Poster Constants */
+      --poster-bg-start: #4e2402;
+      --poster-bg-end: #2e1400;
+      --poster-border: #c08a11;
+      --poster-header-glow: rgba(255, 215, 128, 0.22);
+      --poster-gold: #ffd166;
+      --poster-badge-bg: #fff7da;
+      --poster-badge-text: #8e1f10;
+      --col-day: #e3f2fd;
+      --col-date: #b3e5fc;
+      --col-sehr: #ffb74d;
+      --col-iftar: #fff176;
+      --footer-bg: rgba(0, 0, 0, 0.3);
+      --footer-title: #ffe082;
+      --footer-subtitle: #fff8e1;
+      --urdu-font: 'Noto Nastaliq Urdu', serif;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--urdu-font), 'Inter', serif;
+      background: var(--primary-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* Sidebar: Controls */
+    .sidebar {
+      width: 400px;
+      background: var(--secondary-bg);
+      border-left: 1px solid var(--card-border);
+      padding: 24px 22px;
+      height: 100vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 10px 0 30px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .app-logo {
+      font-family: var(--urdu-font);
+      font-size: 1.28rem;
+      color: var(--accent-gold);
+      text-align: center;
+      margin-bottom: 8px;
+      line-height: 1.55;
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 4px 0 6px;
+      position: sticky;
+      top: 0;
+      background: var(--secondary-bg);
+      z-index: 20;
+    }
+
+    .section-title {
+      font-family: var(--urdu-font);
+      font-size: 1rem;
+      color: var(--accent-gold);
+      margin-bottom: 6px;
+      text-align: right;
+      border-right: 4px solid var(--accent-gold);
+      padding-right: 10px;
+      line-height: 1.35;
+    }
+
+    .form-group {
+      margin-bottom: 8px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      text-align: right;
+      font-family: var(--urdu-font);
+      line-height: 1.45;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-family: var(--urdu-font);
+      transition: all 0.3s ease;
+      text-align: right;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .design-card {
+      width: 100%;
+      appearance: none;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #fff;
+      padding: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+      font-family: var(--urdu-font);
+      font-size: 0.82rem;
+      line-height: 1.2;
+    }
+
+    .design-card:hover {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .design-card.active {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.2);
+      background: rgba(251, 191, 36, 0.08);
+    }
+
+    .design-preview {
+      width: 100%;
+      height: 32px;
+      border-radius: 7px;
+      margin-bottom: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .design-preview.classic {
+      background: linear-gradient(160deg, #4e2402 0%, #2e1400 100%);
+    }
+
+    .design-preview.modern {
+      background: linear-gradient(160deg, #105178 0%, #0c2f4d 100%);
+    }
+
+    .design-preview.royal {
+      background: linear-gradient(160deg, #6b0f1a 0%, #3f040f 100%);
+    }
+
+    .design-preview.dark {
+      background: linear-gradient(160deg, #27272a 0%, #09090b 100%);
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.1);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      margin-top: auto;
+      position: sticky;
+      bottom: 0;
+      background: linear-gradient(to top, var(--secondary-bg) 72%, rgba(30, 41, 59, 0));
+      padding: 8px 0 2px;
+      z-index: 20;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 1rem;
+      font-family: var(--urdu-font);
+      line-height: 1.2;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+      color: #000;
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+    }
+
+    /* Main Area: Preview */
+    .preview-area {
+      flex: 1;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(251, 191, 36, 0.22) 0%, transparent 35%),
+        radial-gradient(circle at 85% 85%, rgba(16, 185, 129, 0.18) 0%, transparent 30%),
+        linear-gradient(140deg, #0b1220 0%, #101d35 46%, #0f172a 100%);
+      position: relative;
+    }
+
+    .preview-label {
+      position: absolute;
+      top: 25px;
+      right: 40px;
+      color: var(--text-dim);
+      font-size: 1rem;
+      font-family: var(--urdu-font);
+    }
+
+    .preview-stage {
+      width: min(100%, 780px);
+      padding: 26px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.03) 100%);
+      box-shadow: 0 30px 80px rgba(2, 6, 23, 0.75);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+    }
+
+    .preview-actions {
+      width: min(100%, 780px);
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Poster implementation */
+    #poster {
+      width: 540px;
+      height: 825px;
+      /* Fixed height to fit all content perfectly */
+      background: linear-gradient(160deg, var(--poster-bg-start) 0%, var(--poster-bg-end) 100%);
+      border: 10px double var(--poster-border);
+      padding: 15px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 50px 100px rgba(0, 0, 0, 0.6);
+      transition: all 220ms ease;
+    }
+
+    #poster,
+    #poster * {
+      font-family: var(--urdu-font);
+    }
+
+    #poster::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 5%, var(--poster-header-glow) 0%, transparent 35%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffe7a5' stroke-width='1.5' opacity='0.6'%3E%3Cpath d='M58 40a18 18 0 1 0 0 36 14 14 0 1 1 0-36z'/%3E%3Cpath d='M154 128a15 15 0 1 0 0 30 12 12 0 1 1 0-30z'/%3E%3C/g%3E%3Cg fill='%23fff2c8' opacity='0.55'%3E%3Cpath d='M108 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M178 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M72 148l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M132 186l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/g%3E%3C/svg%3E"),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke='%23ffe7a5' stroke-width='1.5' opacity='0.6'%3E%3Cpath d='M58 40a18 18 0 1 0 0 36 14 14 0 1 1 0-36z'/%3E%3Cpath d='M154 128a15 15 0 1 0 0 30 12 12 0 1 1 0-30z'/%3E%3C/g%3E%3Cg fill='%23fff2c8' opacity='0.55'%3E%3Cpath d='M108 58l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M178 52l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3Cpath d='M72 148l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M132 186l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 165px 165px, 165px 165px;
+      background-position: 0 0, 82px 82px;
+      opacity: 0.14;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #poster>* {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 1. Header Section (compressed to free space for profile area) */
+    .poster-header {
+      height: 140px;
+      min-height: 140px;
+      max-height: 140px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .landmark-box {
+      position: absolute;
+      top: 8px;
+      width: 102px;
+      height: 74px;
+      border: 3px solid gold;
+      border-radius: 65px 65px 5px 5px;
+      /* Islamic Arch/Dome */
+      overflow: hidden;
+      background: #000;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      z-index: 10;
+    }
+
+    .landmark-left {
+      left: 10px;
+    }
+
+    .landmark-right {
+      right: 10px;
+    }
+
+    .landmark-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .ramadan-kareem-logo {
+      font-size: 2.8rem;
+      color: #fff;
+      font-family: var(--urdu-font);
+      text-shadow: 0 4px 15px #000;
+      line-height: 1;
+      margin-bottom: 0;
+      position: relative;
+      z-index: 5;
+    }
+
+    .city-label-urdu {
+      background: var(--poster-badge-bg);
+      color: var(--poster-badge-text);
+      padding: 2px 20px;
+      border-radius: 50px;
+      font-size: 1.25rem;
+      border: 3px solid var(--poster-gold);
+      font-weight: bold;
+      font-family: var(--urdu-font);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 2;
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+
+    /* 2. Part Two: Table Body */
+    .poster-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .row {
+      display: flex;
+      height: 32px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 1px;
+      color: #333;
+    }
+
+    .header-row .cell {
+      background: var(--poster-gold);
+      font-size: 11px;
+      border-radius: 8px;
+      margin: 0 1px;
+      font-family: var(--urdu-font);
+    }
+
+    .cell {
+      flex: 1;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      border-radius: 3px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .col-roza {
+      width: 22px;
+      flex: none;
+      background: #fff;
+      border-radius: 50%;
+      border: 1px solid #999;
+    }
+
+    .col-day {
+      background: var(--col-day);
+      font-family: var(--urdu-font);
+      font-size: 11px;
+    }
+
+    .col-date {
+      background: var(--col-date);
+      font-family: var(--urdu-font);
+      font-size: 10px;
+    }
+
+    .col-sehr {
+      background: var(--col-sehr);
+      border: 1px solid #e67e22;
+    }
+
+    .col-iftar {
+      background: var(--col-iftar);
+      border: 1px solid #f1c40f;
+    }
+
+    /* 3. Footer Section (expanded for profile details) */
+    .poster-footer {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 25px 0;
+      background: var(--footer-bg);
+      border-top: 2px solid gold;
+      height: 148px;
+      min-height: 148px;
+      max-height: 148px;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .footer-photo {
+      width: 108px;
+      height: 108px;
+      border: 2px solid gold;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-top: -4px;
+    }
+
+    .footer-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .footer-info {
+      text-align: center;
+      color: var(--footer-title);
+      flex: 0 1 auto;
+    }
+
+    .footer-name {
+      font-size: 1.9rem;
+      font-weight: bold;
+      line-height: 1.35;
+      font-family: var(--urdu-font);
+    }
+
+    .footer-desc {
+      font-size: 1.15rem;
+      color: var(--footer-subtitle);
+      opacity: 0.9;
+      margin-top: 8px;
+      font-family: var(--urdu-font);
+    }
+
+    .poster-watermark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      text-align: center;
+      font-family: 'Inter', sans-serif;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      letter-spacing: 0.2px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .poster-center-branding {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-bottom: 0;
+      position: relative;
+      z-index: 12;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .city-pill-bg {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 33px;
+    }
+
+    .roza-badge-wrap {
+      background: transparent;
+      border: none;
+    }
+
+    .roza-badge {
+      background: #f59e0b;
+      color: #fff;
+      padding: 3px 8px 4px;
+      border-radius: 4px;
+      line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    #poster[data-theme="modern"] {
+      --poster-bg-start: #105178;
+      --poster-bg-end: #0c2f4d;
+      --poster-border: #38bdf8;
+      --poster-header-glow: rgba(92, 203, 255, 0.28);
+      --poster-gold: #b2ebff;
+      --poster-badge-bg: #ebfaff;
+      --poster-badge-text: #0f4a6d;
+      --col-day: #dbeafe;
+      --col-date: #c7f0ff;
+      --col-sehr: #fdba74;
+      --col-iftar: #fde68a;
+      --footer-bg: rgba(6, 32, 49, 0.52);
+      --footer-title: #d6f4ff;
+      --footer-subtitle: #eff9ff;
+    }
+
+    #poster[data-theme="royal"] {
+      --poster-bg-start: #6b0f1a;
+      --poster-bg-end: #3f040f;
+      --poster-border: #f97316;
+      --poster-header-glow: rgba(251, 146, 60, 0.24);
+      --poster-gold: #ffd58a;
+      --poster-badge-bg: #fff1e7;
+      --poster-badge-text: #8c1f0f;
+      --col-day: #fee2e2;
+      --col-date: #fecaca;
+      --col-sehr: #fdba74;
+      --col-iftar: #fde68a;
+      --footer-bg: rgba(56, 8, 16, 0.54);
+      --footer-title: #ffe4b2;
+      --footer-subtitle: #fff3dd;
+    }
+
+    #poster[data-theme="dark"] {
+      --poster-bg-start: #27272a;
+      --poster-bg-end: #09090b;
+      --poster-border: #71717a;
+      --poster-header-glow: rgba(216, 216, 216, 0.16);
+      --poster-gold: #e4e4e7;
+      --poster-badge-bg: #f4f4f5;
+      --poster-badge-text: #27272a;
+      --col-day: #e5e7eb;
+      --col-date: #d1d5db;
+      --col-sehr: #fdba74;
+      --col-iftar: #fef08a;
+      --footer-bg: rgba(8, 8, 8, 0.6);
+      --footer-title: #fafafa;
+      --footer-subtitle: #f4f4f5;
+    }
+
+    @media (max-width: 1000px) {
+      .app-container {
+        flex-direction: column;
+      }
+
+      .sidebar {
+        width: 100%;
+        height: auto;
+        border-left: none;
+        border-bottom: 1px solid var(--card-border);
+        padding: 30px 20px;
+      }
+
+      .app-logo,
+      .btn-group {
+        position: static;
+      }
+
+      .btn-group {
+        padding: 0;
+        background: transparent;
+      }
+
+      .preview-area {
+        padding: 30px 10px;
+      }
+
+      .preview-stage {
+        width: 100%;
+        border-radius: 20px;
+        padding: 14px;
+      }
+
+      .preview-actions {
+        width: 100%;
+      }
+
+      #poster {
+        width: 95vw;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="app-container">
+    <!-- Sidebar Controls in Urdu -->
+    <aside class="sidebar">
+      <div class="app-logo">رمضان کیلنڈر میکر</div>
+
+      <div class="section">
+        <div class="section-title">آپ کی معلومات</div>
+        <div class="form-group">
+          <label title="مکمل نام (اردو یا انگلش)">نام</label>
+          <input type="text" id="nameInput" title="مکمل نام (اردو یا انگلش)" placeholder="مثلاً: رحمان احمد چودھری">
+        </div>
+        <div class="form-group">
+          <label title="عہدہ یا تشہیری تحریر">عہدہ</label>
+          <input type="text" id="descInput" title="عہدہ یا تشہیری تحریر" placeholder="مثلاً: کمپیوٹر سائنس انسٹرکٹر">
+        </div>
+        <div class="form-group">
+          <label title="پروفائل تصویر اپ لوڈ کریں">تصویر</label>
+          <input type="file" id="photoInput" title="پروفائل تصویر اپ لوڈ کریں" accept="image/*">
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="form-group">
+          <label title="شہر کا انتخاب کریں">شہر</label>
+          <select id="citySelect" title="شہر کا انتخاب کریں"></select>
+        </div>
+        <div class="form-group">
+          <label title="پوسٹر کا ڈیزائن منتخب کریں">ڈیزائن</label>
+          <div class="design-grid" id="designGrid">
+            <button type="button" class="design-card active" data-theme="classic">
+              <div class="design-preview classic"></div>
+              کلاسک
+            </button>
+            <button type="button" class="design-card" data-theme="modern">
+              <div class="design-preview modern"></div>
+              جدید
+            </button>
+            <button type="button" class="design-card" data-theme="royal">
+              <div class="design-preview royal"></div>
+              شاہی
+            </button>
+            <button type="button" class="design-card" data-theme="dark">
+              <div class="design-preview dark"></div>
+              ڈارک
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="exportPoster()">ڈاؤن لوڈ</button>
+        <button class="btn btn-secondary" onclick="sharePoster()">واٹس ایپ</button>
+      </div>
+    </aside>
+
+    <!-- Preview Area -->
+    <main class="preview-area">
+      <div class="preview-stage">
+        <div id="poster" data-theme="classic">
+          <div class="poster-header">
+            <div class="landmark-box landmark-left">
+              <img id="landmarkImg1" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600"
+                alt="Roza e Rasool">
+            </div>
+            <div class="landmark-box landmark-right">
+              <img id="landmarkImg2" src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?w=600"
+                alt="Masjid Nabwi">
+            </div>
+            <div class="poster-center-branding">
+              <div class="ramadan-kareem-logo">رمضان الکریم</div>
+              <div class="city-pill-bg">
+                <div class="city-label-urdu" id="cityUrdu">نقشہ اوقات سحر وافطار برائے بہاولپور</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-body">
+            <div class="half-table">
+              <div class="row header-row">
+                <div class="cell col-roza roza-badge-wrap">
+                  <div class="roza-badge"></div>
+                </div>
+                <div class="cell">ایام</div>
+                <div class="cell">تاریخ</div>
+                <div class="cell">سحر</div>
+                <div class="cell">افطار</div>
+              </div>
+              <div id="days1to15"></div>
+            </div>
+            <div class="half-table">
+              <div class="row header-row">
+                <div class="cell col-roza roza-badge-wrap">
+                  <div class="roza-badge"></div>
+                </div>
+                <div class="cell">ایام</div>
+                <div class="cell">تاریخ</div>
+                <div class="cell">سحر</div>
+                <div class="cell">افطار</div>
+              </div>
+              <div id="days16to30"></div>
+            </div>
+          </div>
+
+          <div class="poster-footer">
+            <div class="footer-info">
+              <div class="footer-name" id="nameDisplay">آپ کا نام</div>
+              <div class="footer-desc" id="descDisplay">آپ کا عہدہ</div>
+            </div>
+            <div class="footer-photo">
+              <img id="userPhotoPreview" src="https://via.placeholder.com/100" alt="User">
+            </div>
+          </div>
+          <div class="poster-watermark">This poster is generated from www.RehmanAhmad.pro</div>
+        </div>
+      </div>
+      <div class="preview-actions">
+        <button class="btn btn-primary" onclick="exportPoster()">ڈاؤن لوڈ</button>
+        <button class="btn btn-secondary" onclick="sharePoster()">واٹس ایپ</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const urduDays = ["اتوار", "پیر", "منگل", "بدھ", "جمعرات", "جمعہ", "ہفتہ"];
+    const urduMonths = ["فروری", "مارچ"];
+    const cityData = {
+      "Bahawalpur": { urdu: "بہاولپور", sehri: "05:27", iftar: "18:03" },
+      "Karachi": { urdu: "کراچی", sehri: "05:46", iftar: "18:29" },
+      "Lahore": { urdu: "لاہور", sehri: "05:19", iftar: "17:53" },
+      "Islamabad": { urdu: "اسلام آباد", sehri: "05:25", iftar: "17:56" },
+      "Faisalabad": { urdu: "فیصل آباد", sehri: "05:22", iftar: "18:00" },
+      "Multan": { urdu: "ملتان", sehri: "05:28", iftar: "18:05" },
+      "Peshawar": { urdu: "پشاور", sehri: "05:32", iftar: "18:02" }
+    };
+
+    const bahawalpurSchedule2026 = [
+      { date: "19 فروری", sehri: "5:28:45", iftar: "6:06:47" },
+      { date: "20 فروری", sehri: "5:27:53", iftar: "6:07:31" },
+      { date: "21 فروری", sehri: "5:27:00", iftar: "6:08:15" },
+      { date: "22 فروری", sehri: "5:26:06", iftar: "6:08:58" },
+      { date: "23 فروری", sehri: "5:25:11", iftar: "6:09:41" },
+      { date: "24 فروری", sehri: "5:24:15", iftar: "6:10:23" },
+      { date: "25 فروری", sehri: "5:23:18", iftar: "6:11:05" },
+      { date: "26 فروری", sehri: "5:22:20", iftar: "6:11:46" },
+      { date: "27 فروری", sehri: "5:21:20", iftar: "6:12:28" },
+      { date: "28 فروری", sehri: "5:20:20", iftar: "6:13:08" },
+      { date: "01 مارچ", sehri: "5:19:04", iftar: "6:14:00" },
+      { date: "02 مارچ", sehri: "5:18:02", iftar: "6:14:40" },
+      { date: "03 مارچ", sehri: "5:16:59", iftar: "6:15:20" },
+      { date: "04 مارچ", sehri: "5:15:55", iftar: "6:15:59" },
+      { date: "05 مارچ", sehri: "5:14:50", iftar: "6:16:38" },
+      { date: "06 مارچ", sehri: "5:13:44", iftar: "6:17:17" },
+      { date: "07 مارچ", sehri: "5:12:37", iftar: "6:17:56" },
+      { date: "08 مارچ", sehri: "5:11:30", iftar: "6:18:34" },
+      { date: "09 مارچ", sehri: "5:10:22", iftar: "6:19:12" },
+      { date: "10 مارچ", sehri: "5:09:13", iftar: "6:19:50" },
+      { date: "11 مارچ", sehri: "5:08:03", iftar: "6:20:28" },
+      { date: "12 مارچ", sehri: "5:06:53", iftar: "6:21:05" },
+      { date: "13 مارچ", sehri: "5:05:42", iftar: "6:21:42" },
+      { date: "14 مارچ", sehri: "5:04:31", iftar: "6:22:19" },
+      { date: "15 مارچ", sehri: "5:03:19", iftar: "6:22:56" },
+      { date: "16 مارچ", sehri: "5:02:06", iftar: "6:23:32" },
+      { date: "17 مارچ", sehri: "5:00:53", iftar: "6:24:08" },
+      { date: "18 مارچ", sehri: "4:59:39", iftar: "6:24:44" },
+      { date: "19 مارچ", sehri: "4:58:25", iftar: "6:25:20" },
+      { date: "20 مارچ", sehri: "4:57:11", iftar: "6:25:56" }
+    ];
+
+    const citySelect = document.getElementById('citySelect');
+    Object.keys(cityData).forEach(c => {
+      let opt = document.createElement('option');
+      opt.value = c; opt.innerText = c;
+      citySelect.appendChild(opt);
+    });
+    citySelect.value = "Bahawalpur";
+
+    function adjustTime(timeStr, mins) {
+      let [h, m] = timeStr.split(':').map(Number);
+      let total = h * 60 + m + mins;
+      total = ((total % 1440) + 1440) % 1440;
+      const h24 = Math.floor(total / 60);
+      const nm = total % 60;
+      const period = h24 >= 12 ? 'شام' : 'صبح';
+      const h12 = (h24 % 12) || 12;
+      return `${h12}:${String(nm).padStart(2, '0')} ${period}`;
+    }
+
+    function renderTable() {
+      const city = citySelect.value;
+      const base = cityData[city];
+      document.getElementById('cityUrdu').innerText = `نقشہ اوقات سحر وافطار برائے ${base.urdu}`;
+      const start = new Date(2026, 1, 19);
+      const c1 = document.getElementById('days1to15');
+      const c2 = document.getElementById('days16to30');
+      c1.innerHTML = ''; c2.innerHTML = '';
+
+      for (let i = 1; i <= 30; i++) {
+        const current = new Date(start);
+        current.setDate(start.getDate() + i - 1);
+        const day = urduDays[current.getDay()];
+        let date = `${current.getDate()} ${urduMonths[current.getMonth() === 1 ? 0 : 1]}`;
+        let sehri = "";
+        let iftar = "";
+
+        if (city === "Bahawalpur") {
+          const entry = bahawalpurSchedule2026[i - 1];
+          date = entry.date;
+          sehri = entry.sehri;
+          iftar = entry.iftar;
+        } else {
+          const offS = -Math.floor((i - 1) / 3);
+          const offI = Math.floor((i - 1) / 3);
+          sehri = adjustTime(base.sehri, offS);
+          iftar = adjustTime(base.iftar, offI);
+        }
+
+        const html = `
+                    <div class="row">
+                        <div class="cell col-roza">${i}</div>
+                        <div class="cell col-day">${day}</div>
+                        <div class="cell col-date" style="font-size:10px">${date}</div>
+                        <div class="cell col-sehr">${sehri}</div>
+                        <div class="cell col-iftar">${iftar}</div>
+                    </div>
+                `;
+        if (i <= 15) c1.innerHTML += html; else c2.innerHTML += html;
+      }
+    }
+
+    // Live Preview Listeners
+    document.getElementById('nameInput').oninput = e => document.getElementById('nameDisplay').innerText = e.target.value || "آپ کا نام";
+    document.getElementById('descInput').oninput = e => document.getElementById('descDisplay').innerText = e.target.value || "آپ کا عہدہ";
+    citySelect.onchange = renderTable;
+
+    document.getElementById('photoInput').onchange = e => {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = re => document.getElementById('userPhotoPreview').src = re.target.result;
+        reader.readAsDataURL(file);
+      }
+    };
+
+    // Design Selection Logic
+    const posterEl = document.getElementById('poster');
+    const designCards = Array.from(document.querySelectorAll('.design-card'));
+
+    function applyPosterTheme(theme) {
+      posterEl.dataset.theme = theme || 'classic';
+      designCards.forEach(card => card.classList.toggle('active', card.dataset.theme === theme));
+    }
+
+    designCards.forEach(card => {
+      card.addEventListener('click', () => applyPosterTheme(card.dataset.theme));
+    });
+
+    async function capturePosterCanvas() {
+      const exportPoster = posterEl.cloneNode(true);
+      exportPoster.style.width = '540px';
+      exportPoster.style.height = '960px';
+      exportPoster.style.position = 'fixed';
+      exportPoster.style.left = '-10000px';
+      exportPoster.style.top = '0';
+      exportPoster.style.margin = '0';
+      exportPoster.style.zIndex = '-1';
+      exportPoster.style.transform = 'none';
+      document.body.appendChild(exportPoster);
+
+      try {
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        return await html2canvas(exportPoster, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: null,
+          logging: false,
+          width: 540,
+          height: 960
+        });
+      } finally {
+        exportPoster.remove();
+      }
+    }
+
+    async function exportPoster() {
+      const canvas = await capturePosterCanvas();
+      const link = document.createElement('a');
+      link.download = `ramadan-timetable-${new Date().getTime()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+
+    async function sharePoster() {
+      const canvas = await capturePosterCanvas();
+      const blob = await (await fetch(canvas.toDataURL('image/png'))).blob();
+      const file = new File([blob], 'ramadan.png', { type: 'image/png' });
+      if (navigator.share) {
+        navigator.share({
+          files: [file],
+          title: 'میرا رمضان ٹائم ٹیبل',
+          text: 'آپ بھی اپنا ٹائم ٹیبل بنائیں!'
+        });
+      } else {
+        alert("براہ مہربانی تصویر ڈاؤن لوڈ کر کے واٹس ایپ پر شیئر کریں۔ ڈائریکٹ شیئرنگ آپ کے براؤزر میں دستیاب نہیں ہے۔");
+      }
+    }
+
+    applyPosterTheme('classic');
+    renderTable();
+  </script>
+</body>
+
+</html>
